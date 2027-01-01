@@ -330,7 +330,7 @@ function resolveDocblockTypes($method, $typeNode, $depth = 1)
         }
 
         if ($typeNode instanceof ConditionalTypeNode) {
-            return resolveDocblockTypes($method, $typeNode->if).'|'.resolveDocblockTypes($method, $typeNode->else);
+            return resolveDocblockTypes($method, $typeNode->if, $depth + 1).'|'.resolveDocblockTypes($method, $typeNode->else, $depth + 1);
         }
 
         if ($typeNode instanceof NullableTypeNode) {
